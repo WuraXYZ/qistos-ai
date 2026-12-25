@@ -1,4 +1,4 @@
-# Qistos قسط — Shariah-Compliant Receivables & Restructuring Agent
+# Qistos قسطاس — Shariah-Compliant Receivables & Restructuring Agent
 
 An MVP-ready B2B Islamic FinTech platform built for **QSTP Accelerate (FinTech Track)** — applying the AI-native receivables & approval-gated agent pattern to **Murabaha**, **Ijarah**, **Istisna'**, and **Halal B2B trade** portfolios across Qatar & WANA.
 
