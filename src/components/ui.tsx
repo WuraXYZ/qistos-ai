@@ -7,37 +7,37 @@ export function formatQAR(value: number): string {
 export function StatusBadge({ status }: { status: CaseStatus }) {
   const map: Record<CaseStatus, { label: string; cls: string }> = {
     early_drift: {
-      label: "Early Drift",
-      cls: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+      label: "Early drift",
+      cls: "bg-slate-100 text-slate-700 border-slate-200",
     },
     awaiting_approval: {
-      label: "Awaiting Approval",
-      cls: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+      label: "Needs review",
+      cls: "bg-amber-50 text-amber-800 border-amber-200",
     },
     outreach_active: {
-      label: "Outreach Active",
-      cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      label: "Outreach active",
+      cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
     },
     restructured: {
-      label: "Restructured (0% Riba)",
-      cls: "bg-teal-500/15 text-teal-300 border-teal-500/30",
+      label: "Restructured",
+      cls: "bg-teal-50 text-teal-800 border-teal-200",
     },
     hardship_deferred: {
-      label: "Inzar Respite",
-      cls: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+      label: "Inzar respite",
+      cls: "bg-indigo-50 text-indigo-800 border-indigo-200",
     },
     escalated_mumatil: {
-      label: "Mumatil Review",
-      cls: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+      label: "Urgent review",
+      cls: "bg-[#101820] text-white border-[#101820]",
     },
     resolved: {
       label: "Resolved",
-      cls: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
+      cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
     },
   };
   const cfg = map[status];
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${cfg.cls}`}>
+    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${cfg.cls}`}>
       {cfg.label}
     </span>
   );
@@ -47,25 +47,33 @@ export function ClassificationBadge({ clsType }: { clsType: ShariahClassificatio
   const map: Record<ShariahClassification, { label: string; cls: string }> = {
     standard_receivable: {
       label: "Standard",
-      cls: "bg-zinc-800 text-zinc-300 border-zinc-700",
+      cls: "bg-slate-100 text-slate-600 border-slate-200",
     },
     genuine_hardship: {
-      label: "Genuine Hardship (Inzar)",
-      cls: "bg-indigo-500/10 text-indigo-300 border-indigo-500/25",
+      label: "Genuine hardship",
+      cls: "bg-indigo-50 text-indigo-700 border-indigo-200",
     },
     suspected_mumatil: {
       label: "Suspected Mumatil",
-      cls: "bg-rose-500/10 text-rose-300 border-rose-500/25",
+      cls: "bg-rose-50 text-rose-700 border-rose-200",
     },
     dispute_review: {
-      label: "Dispute Review",
-      cls: "bg-amber-500/10 text-amber-300 border-amber-500/25",
+      label: "Dispute review",
+      cls: "bg-amber-50 text-amber-700 border-amber-200",
     },
   };
   const cfg = map[clsType];
   return (
-    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${cfg.cls}`}>
+    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${cfg.cls}`}>
       {cfg.label}
     </span>
   );
+}
+
+export function initialsOf(name: string): string {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
 }
