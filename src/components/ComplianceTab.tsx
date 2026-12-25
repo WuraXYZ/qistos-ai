@@ -3,11 +3,12 @@
 import { useState } from "react";
 import type { WorkspaceState } from "@/lib/types";
 import { compareRecoveryModels } from "@/lib/shariah";
-import { formatQAR } from "./ui";
+import { useCurrency } from "./CurrencyProvider";
 
 export function ComplianceTab({ state }: { state: WorkspaceState }) {
   const [amount, setAmount] = useState(50000);
   const [months, setMonths] = useState(4);
+  const { fmt } = useCurrency();
 
   const comparison = compareRecoveryModels(amount, months, 24);
 
@@ -32,7 +33,7 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
             <div>
               <label className="flex justify-between text-xs text-slate-600">
                 <span>Overdue principal</span>
-                <span className="font-mono font-semibold text-[#101820]">{formatQAR(amount)}</span>
+                <span className="font-mono font-semibold text-[#101820]">{fmt(amount)}</span>
               </label>
               <input
                 type="range"
@@ -65,10 +66,10 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
             <div>
               <div className="text-xs font-medium text-rose-700">Conventional (24% APR compounding)</div>
               <div className="mt-2 font-mono text-2xl font-semibold text-[#101820]">
-                {formatQAR(comparison.conventionalTotal)}
+                {fmt(comparison.conventionalTotal)}
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                Includes <strong className="text-rose-700">{formatQAR(comparison.conventionalInterestPenalty)}</strong> in compounding late-fee interest.
+                Includes <strong className="text-rose-700">{fmt(comparison.conventionalInterestPenalty)}</strong> in compounding late-fee interest.
               </p>
             </div>
           </div>
@@ -77,15 +78,15 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
             <div>
               <div className="text-xs font-medium text-emerald-800">Qistos (Shariah-compliant)</div>
               <div className="mt-2 font-mono text-2xl font-semibold text-[#101820]">
-                {formatQAR(comparison.qistosDebtorOwesBankQAR)}
+                {fmt(comparison.qistosDebtorOwesBankQAR)}
               </div>
               <p className="mt-1 text-xs text-emerald-900/80">
-                Principal + <strong>{formatQAR(comparison.qistosTawidhActualCostQAR)}</strong> capped Ta&apos;widh direct cost.
+                Principal + <strong>{fmt(comparison.qistosTawidhActualCostQAR)}</strong> capped Ta&apos;widh direct cost.
               </p>
             </div>
             <div className="mt-3 pt-3 border-t border-emerald-200/70 flex justify-between text-xs text-emerald-900">
               <span>Gharamah → Charity</span>
-              <span className="font-mono font-semibold">{formatQAR(comparison.qistosGharamahCharityQAR)}</span>
+              <span className="font-mono font-semibold">{fmt(comparison.qistosGharamahCharityQAR)}</span>
             </div>
           </div>
         </div>
@@ -99,7 +100,7 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
             <p className="text-xs text-slate-500">Deterrent penalties are segregated and never booked as lender revenue.</p>
           </div>
           <span className="font-mono text-xs font-medium text-slate-700">
-            Total segregated: {formatQAR(state.kpis.totalGharamahCharityQAR)}
+            Total segregated: {fmt(state.kpis.totalGharamahCharityQAR)}
           </span>
         </div>
 
@@ -127,10 +128,10 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
                     <div className="font-mono text-[10px] text-slate-400">{entry.contractRef}</div>
                   </td>
                   <td className="px-4 py-3.5 text-right font-mono text-xs text-slate-700">
-                    {formatQAR(entry.tawidhActualCostQAR)}
+                    {fmt(entry.tawidhActualCostQAR)}
                   </td>
                   <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold text-[#101820]">
-                    {formatQAR(entry.gharamahToCharityQAR)}
+                    {fmt(entry.gharamahToCharityQAR)}
                   </td>
                   <td className="px-4 py-3.5 text-xs text-slate-600">
                     <div>{entry.beneficiary}</div>

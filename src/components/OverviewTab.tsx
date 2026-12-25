@@ -1,8 +1,9 @@
 "use client";
 
 import type { WorkspaceState } from "@/lib/types";
-import { formatQAR, initialsOf, StatusBadge } from "./ui";
+import { initialsOf, StatusBadge } from "./ui";
 import { ArrowRight, TrendingUp } from "lucide-react";
+import { useCurrency } from "./CurrencyProvider";
 
 interface OverviewTabProps {
   state: WorkspaceState;
@@ -27,6 +28,7 @@ const MONTHLY_DATA = [
 
 export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabProps) {
   const { kpis, cases, actions } = state;
+  const { currency, fmt, fmtCompact } = useCurrency();
   const pendingActions = actions.filter((a) => a.status === "pending");
 
   const min = 290;
@@ -66,7 +68,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
         <div className="rounded-xl border border-slate-200/80 bg-white p-5">
           <div className="text-xs font-medium text-slate-500">Active overdue</div>
           <div className="mt-2 text-2xl font-semibold tracking-tight text-[#101820]">
-            {formatQAR(kpis.totalOverdueQAR)}
+            {fmt(kpis.totalOverdueQAR)}
           </div>
           <div className="mt-1 text-xs text-slate-500">0% compounding riba</div>
         </div>
@@ -74,7 +76,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
         <div className="rounded-xl border border-slate-200/80 bg-white p-5">
           <div className="text-xs font-medium text-slate-500">Recovered this cycle</div>
           <div className="mt-2 text-2xl font-semibold tracking-tight text-[#101820]">
-            {formatQAR(kpis.recoveredThisCycleQAR)}
+            {fmt(kpis.recoveredThisCycleQAR)}
           </div>
           <div className="mt-1 text-xs text-emerald-700 font-medium">
             {kpis.avgDsoReductionDays} days avg. DSO reduction
@@ -98,10 +100,10 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
         >
           <div className="text-xs font-medium text-slate-500">Gharamah → Charity</div>
           <div className="mt-2 text-2xl font-semibold tracking-tight text-[#101820]">
-            {formatQAR(kpis.totalGharamahCharityQAR)}
+            {fmt(kpis.totalGharamahCharityQAR)}
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Ta&apos;widh capped at {formatQAR(kpis.totalTawidhCostQAR)}
+            Ta&apos;widh capped at {fmt(kpis.totalTawidhCostQAR)}
           </div>
         </button>
       </div>
@@ -111,7 +113,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
         <div className="lg:col-span-8 rounded-xl border border-slate-200/80 bg-white p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[#101820]">Collected per month (QAR)</h2>
+              <h2 className="text-sm font-semibold text-[#101820]">Collected per month ({currency})</h2>
               <p className="text-xs text-slate-500">Last 12 months · Principal only, zero riba penalties</p>
             </div>
             <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
@@ -143,7 +145,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
               <circle cx={last.x} cy={last.y} r="5" fill="#10b981" stroke="#fff" strokeWidth="2.5" />
             </svg>
             <div className="absolute right-2 top-0 rounded-md bg-[#101820] px-2.5 py-1 text-[11px] font-medium text-white shadow">
-              Nov · QAR 438,000
+              Nov · {fmtCompact(MONTHLY_DATA[MONTHLY_DATA.length - 1].value * 1_000)}
             </div>
             <div className="mt-2 flex justify-between px-3 text-[11px] text-slate-400">
               {MONTHLY_DATA.map((d) => (
@@ -179,7 +181,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
                   <div className="text-xs font-medium text-[#101820] line-clamp-2">{a.title}</div>
                   <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
                     <span>{a.entityName}</span>
-                    <span className="font-mono">{formatQAR(a.amountAtStakeQAR)}</span>
+                    <span className="font-mono">{fmt(a.amountAtStakeQAR)}</span>
                   </div>
                 </button>
               ))
@@ -244,7 +246,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
                     <div className="font-mono text-[11px] text-slate-400">{c.contractRef}</div>
                   </td>
                   <td className="px-4 py-3.5 text-right font-mono text-sm font-medium text-[#101820]">
-                    {formatQAR(c.overdueAmountQAR)}
+                    {fmt(c.overdueAmountQAR)}
                   </td>
                   <td className="px-4 py-3.5 text-right font-mono text-xs text-slate-500">
                     {c.overdueDays}d

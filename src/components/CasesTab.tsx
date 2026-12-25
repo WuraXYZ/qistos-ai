@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import type { ReceivableCase, WorkspaceState } from "@/lib/types";
-import { ClassificationBadge, formatQAR, initialsOf, StatusBadge } from "./ui";
+import { ClassificationBadge, initialsOf, StatusBadge } from "./ui";
 import { Send, ShieldCheck, Languages, Hash, Calendar, MapPin, Phone } from "lucide-react";
+import { useCurrency } from "./CurrencyProvider";
 
 interface CasesTabProps {
   state: WorkspaceState;
@@ -43,6 +44,7 @@ export function CasesTab({
   const [replyText, setReplyText] = useState("");
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const { fmt } = useCurrency();
 
   const filtered = state.cases.filter(
     (c) =>
@@ -112,7 +114,7 @@ export function CasesTab({
                       </div>
                     </div>
                     <span className="font-mono text-xs font-medium text-slate-800 whitespace-nowrap">
-                      {formatQAR(c.overdueAmountQAR)}
+                      {fmt(c.overdueAmountQAR)}
                     </span>
                   </div>
                   <div className="mt-2.5 flex items-center justify-between gap-2">
@@ -149,10 +151,10 @@ export function CasesTab({
 
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
-                  { label: "Overdue", val: formatQAR(active.overdueAmountQAR) },
-                  { label: "Locked profit", val: formatQAR(active.lockedProfitQAR) },
-                  { label: "Ta'widh cost cap", val: formatQAR(active.taWidHDirectCostQAR) },
-                  { label: "Gharamah (charity)", val: formatQAR(active.gharamahSegregatedQAR) },
+                  { label: "Overdue", val: fmt(active.overdueAmountQAR) },
+                  { label: "Locked profit", val: fmt(active.lockedProfitQAR) },
+                  { label: "Ta'widh cost cap", val: fmt(active.taWidHDirectCostQAR) },
+                  { label: "Gharamah (charity)", val: fmt(active.gharamahSegregatedQAR) },
                 ].map((k) => (
                   <div key={k.label} className="rounded-lg border border-slate-100 bg-slate-50/70 p-3">
                     <div className="text-[11px] text-slate-500">{k.label}</div>
@@ -278,7 +280,7 @@ export function CasesTab({
                       className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs"
                     >
                       <span className="font-mono text-slate-500">#{inst.number} · {inst.dueDate}</span>
-                      <span className="font-mono font-medium text-[#101820]">{formatQAR(inst.amountQAR)}</span>
+                      <span className="font-mono font-medium text-[#101820]">{fmt(inst.amountQAR)}</span>
                       <span className="capitalize text-[11px] text-slate-600">{inst.status}</span>
                     </div>
                   ))}

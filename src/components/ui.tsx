@@ -1,9 +1,5 @@
 import type { CaseStatus, ShariahClassification } from "@/lib/types";
 
-export function formatQAR(value: number): string {
-  return `QAR ${Math.round(value).toLocaleString("en-US")}`;
-}
-
 export function StatusBadge({ status }: { status: CaseStatus }) {
   const map: Record<CaseStatus, { label: string; cls: string }> = {
     early_drift: {

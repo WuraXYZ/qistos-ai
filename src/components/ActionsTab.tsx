@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { AgentAction, WorkspaceState } from "@/lib/types";
-import { formatQAR } from "./ui";
 import { CheckCircle2, XCircle, ExternalLink, BookOpen } from "lucide-react";
+import { useCurrency } from "./CurrencyProvider";
 
 interface ActionsTabProps {
   state: WorkspaceState;
@@ -14,6 +14,7 @@ interface ActionsTabProps {
 export function ActionsTab({ state, onDecide, onSelectCase }: ActionsTabProps) {
   const [filter, setFilter] = useState<"pending" | "decided" | "all">("pending");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const { fmt } = useCurrency();
 
   const list = state.actions.filter((a) => {
     if (filter === "pending") return a.status === "pending";
@@ -80,7 +81,7 @@ export function ActionsTab({ state, onDecide, onSelectCase }: ActionsTabProps) {
                     <span>·</span>
                     <span>{a.contractType}</span>
                     <span>·</span>
-                    <span className="font-mono text-slate-800 font-medium">{formatQAR(a.amountAtStakeQAR)}</span>
+                    <span className="font-mono text-slate-800 font-medium">{fmt(a.amountAtStakeQAR)}</span>
                   </div>
 
                   <h3 className="text-base font-semibold text-[#101820]">{a.title}</h3>

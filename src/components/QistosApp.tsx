@@ -8,6 +8,7 @@ import { ActionsTab } from "./ActionsTab";
 import { CasesTab } from "./CasesTab";
 import { ComplianceTab } from "./ComplianceTab";
 import { DevelopersTab } from "./DevelopersTab";
+import { CurrencyProvider, CurrencySelect } from "./CurrencyProvider";
 import {
   LayoutGrid,
   FolderOpen,
@@ -20,6 +21,14 @@ import {
 type TabId = "overview" | "cases" | "actions" | "compliance" | "developers";
 
 export function QistosApp({ initialState }: { initialState: WorkspaceState }) {
+  return (
+    <CurrencyProvider>
+      <QistosDashboard initialState={initialState} />
+    </CurrencyProvider>
+  );
+}
+
+function QistosDashboard({ initialState }: { initialState: WorkspaceState }) {
   const [state, setState] = useState<WorkspaceState>(initialState);
   const [tab, setTab] = useState<TabId>("overview");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(
@@ -150,6 +159,7 @@ export function QistosApp({ initialState }: { initialState: WorkspaceState }) {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <CurrencySelect />
             <Link
               href="/"
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
