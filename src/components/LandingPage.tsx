@@ -32,7 +32,6 @@ const COPY = {
       intel: "Intelligence",
       dev: "Developers",
       pricing: "Pricing",
-      portal: "Business portal",
       demo: "Book a demo",
     },
     hero: {
@@ -77,7 +76,7 @@ const COPY = {
       title: "AI spots the signal. Your team makes the call.",
       subtitle:
         "Qistos monitors tenure, late-payment drift, and incoming replies—then proposes one concrete Shariah-checked action. Nothing high-stakes reaches a customer without an explicit Approve or Reject.",
-      link: "Open the business portal",
+      link: "Open the full demo",
       signalBadge: "Human Approval Required",
       cardTitle: "38-month clean SME client showing 14-day payment drift",
       cardBody:
@@ -135,13 +134,12 @@ const COPY = {
     cta: {
       title: "Recover cash flow without compromising Shariah.",
       subtitle:
-        "Launching pilots across Qatar and WANA. Book a 20-minute walkthrough or explore the full business portal now.",
+        "Launching pilots across Qatar and WANA. Book a 20-minute walkthrough or explore the full demo now.",
       primary: "Book a demo",
-      secondary: "Open business portal",
+      secondary: "Open full demo",
     },
     footer: {
       tagline: "Shariah-Compliant Receivables & Restructuring",
-      portal: "Business portal",
       api: "API & MCP",
       demo: "Book a demo",
       city: "Doha, Qatar",
@@ -158,7 +156,7 @@ const COPY = {
       notesPh: "Monthly overdue volume or ERP stack...",
       submit: "Request demo",
       submitting: "Submitting...",
-      openPortal: "Open business portal",
+      openDemo: "Open full demo",
       close: "Close",
       options: [
         "Murabaha SME Lending",
@@ -176,7 +174,6 @@ const COPY = {
       intel: "الذكاء التشغيلي",
       dev: "المطورون",
       pricing: "التسعير",
-      portal: "بوابة الأعمال",
       demo: "احجز عرضاً",
     },
     hero: {
@@ -184,7 +181,7 @@ const COPY = {
       subtitle:
         "يُؤتمت قسطاس رصد مؤشرات التأخر المبكر وإعادة الجدولة عبر واتساب بالعربية والإنجليزية والمتابعة المتوافقة مع الشريعة — دون أي فوائد ربوية مركبة.",
       ctaPrimary: "احجز عرضاً",
-      ctaSecondary: "جرّب البوابة",
+      ctaSecondary: "افتح العرض الكامل",
       trustLead: "متوافق مع",
       trustItems: [
         "معايير أيوفي رقم 3 و 8",
@@ -221,7 +218,7 @@ const COPY = {
       title: "الذكاء يرصد المؤشر. وفريقك يتخذ القرار.",
       subtitle:
         "يراقب قسطاس انتظام السداد والردود الواردة ثم يقترح إجراءً واحداً مدققاً شرعياً. لا تُرسل أي رسالة حساسة للعميل قبل الموافقة الصريحة.",
-      link: "افتح بوابة الأعمال",
+      link: "افتح العرض الكامل",
       signalBadge: "بانتظار موافقة الموظف",
       cardTitle: "عميل منتظم منذ 38 شهراً يظهر تأخراً لمدة 14 يوماً",
       cardBody:
@@ -278,13 +275,12 @@ const COPY = {
     cta: {
       title: "استرد سيولتك دون التنازل عن أحكام الشريعة.",
       subtitle:
-        "نطلق تجارب عملية في قطر والمنطقة. احجز عرضاً لمدة 20 دقيقة أو استكشف بوابة الأعمال الكاملة الآن.",
+        "نطلق تجارب عملية في قطر والمنطقة. احجز عرضاً لمدة 20 دقيقة أو استكشف العرض الكامل الآن.",
       primary: "احجز عرضاً",
-      secondary: "افتح بوابة الأعمال",
+      secondary: "افتح العرض الكامل",
     },
     footer: {
       tagline: "استرداد وإعادة جدولة متوافقة مع الشريعة",
-      portal: "بوابة الأعمال",
       api: "API و MCP",
       demo: "احجز عرضاً",
       city: "الدوحة، قطر",
@@ -301,7 +297,7 @@ const COPY = {
       notesPh: "حجم المتأخرات الشهري أو نظام ERP...",
       submit: "إرسال الطلب",
       submitting: "جارٍ الإرسال...",
-      openPortal: "افتح بوابة الأعمال",
+      openDemo: "افتح العرض الكامل",
       close: "إغلاق",
       options: [
         "تمويل المرابحة للشركات الصغيرة",
@@ -397,12 +393,6 @@ export function LandingPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/demo"
-              className="hidden rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-50 sm:inline-flex"
-            >
-              {t.nav.portal}
-            </Link>
             <button
               onClick={openDemo}
               className="inline-flex items-center rounded-lg bg-[#2dd4a7] px-4 py-2 text-xs font-semibold text-[#0c1a16] shadow-xs transition hover:bg-[#22c498]"
@@ -736,7 +726,6 @@ export function LandingPage() {
             <span>{t.footer.tagline}</span>
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/demo" className="hover:text-[#101820]">{t.footer.portal}</Link>
             <a href="#developers" className="hover:text-[#101820]">{t.footer.api}</a>
             <button onClick={openDemo} className="hover:text-[#101820]">{t.footer.demo}</button>
             <span>{t.footer.city}</span>
@@ -773,7 +762,7 @@ export function LandingPage() {
                     href="/demo"
                     className="rounded-lg bg-[#101820] px-4 py-2 text-xs font-semibold text-white"
                   >
-                    {t.modal.openPortal}
+                    {t.modal.openDemo}
                   </Link>
                   <button
                     onClick={() => setDemoOpen(false)}
