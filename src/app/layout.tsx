@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Qistos قسطوس — Ethical recovery, built for Islamic finance",
+  title: "Qistos قسطاس — Ethical recovery, built for Islamic finance",
   description:
     "AI-powered early-warning, bilingual Arabic/English WhatsApp restructuring, and human-in-the-loop Shariah-compliant receivables recovery.",
 };
