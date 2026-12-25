@@ -19,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Qist قسط — Shariah-Compliant Receivables & Restructuring Agent",
+  title: "Qistos قسط — A calmer, Shariah-compliant way to settle receivables",
   description:
-    "AI-powered early-warning, bilingual WhatsApp restructuring, and human-in-the-loop Shariah recovery platform built for QSTP Accelerate FinTech Track.",
+    "AI-powered early-warning, bilingual Arabic/English WhatsApp restructuring, and human-in-the-loop Shariah recovery platform built for QSTP Accelerate.",
 };
 
 export default function RootLayout({
@@ -32,9 +32,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${notoArabic.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${notoArabic.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full bg-[#090d0c] text-zinc-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-100">
+      <body className="min-h-full bg-[#fafbf9] text-[#0c1a16] font-sans selection:bg-emerald-500/20 selection:text-emerald-950">
         {children}
       </body>
     </html>

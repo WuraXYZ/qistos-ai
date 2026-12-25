@@ -1,4 +1,4 @@
-# Qist قسط — Shariah-Compliant Receivables & Restructuring Agent
+# Qistos قسط — Shariah-Compliant Receivables & Restructuring Agent
 
 An MVP-ready B2B Islamic FinTech platform built for **QSTP Accelerate (FinTech Track)** — applying the AI-native receivables & approval-gated agent pattern to **Murabaha**, **Ijarah**, **Istisna'**, and **Halal B2B trade** portfolios across Qatar & WANA.
 
@@ -8,7 +8,7 @@ An MVP-ready B2B Islamic FinTech platform built for **QSTP Accelerate (FinTech T
    - Live QAR KPIs: overdue portfolio, recovered value, average DSO reduction, pending human approvals, *Inzar* hardship cases protected, and *Gharamah* segregated to charity.
    - Visual signal-to-resolution pipeline.
 
-2. **Approval-Gated "Qist Agent" Queue**
+2. **Approval-Gated "Qistos Agent" Queue**
    - Every restructuring offer, *Inzar ila Maysarah* respite, *Mumatil* (willful delay) escalation, or charity disbursement requires explicit human **Approve / Reject** sign-off before contacting the customer.
    - Every decision appends to a SHA-256 hash-chained audit trail with exact AAOIFI / *fiqh* references.
 

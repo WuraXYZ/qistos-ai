@@ -41,7 +41,7 @@ const MCP_TOOLS = [
   },
   {
     name: "check_shariah_guardrails",
-    description: "Compare conventional compounding late penalties vs. Qist capped Ta'widh and charity-routed Gharamah.",
+    description: "Compare conventional compounding late penalties vs. Qistos capped Ta'widh and charity-routed Gharamah.",
     inputSchema: {
       type: "object",
       properties: {
@@ -55,7 +55,7 @@ const MCP_TOOLS = [
 
 export async function GET() {
   return NextResponse.json({
-    server: "qist-mcp",
+    server: "qistos-mcp",
     version: "0.1.0",
     protocol: "JSON-RPC 2.0",
     description: "MCP Server for Shariah-Compliant Receivables & Restructuring Automation",

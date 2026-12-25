@@ -2,7 +2,7 @@ import type { ReceivableCase, AgentAction, CharityLedgerEntry } from "./types";
 import { computeAuditHash } from "./shariah";
 
 function makeChain(items: Array<{ timestamp: string; actor: string; action: string; fiqhRef: string }>) {
-  let prev = "GENESIS_QIST_0000";
+  let prev = "GENESIS_QISTOS_0000";
   return items.map((item, idx) => {
     const hash = computeAuditHash(prev, item.actor, item.action, item.timestamp);
     const ev = {
@@ -54,7 +54,7 @@ export const INITIAL_CASES: ReceivableCase[] = [
     messages: [
       {
         id: "m1",
-        sender: "qist_agent",
+        sender: "qistos_agent",
         channel: "WhatsApp",
         timestamp: "2026-12-24 09:15",
         textEn: "Assalamu Alaikum Khalid — a gentle reminder that installment #3 (QAR 42,500) on MRB-2026-0842 is 13 days past due. No compounding interest applies. Would a short reschedule help?",
@@ -73,19 +73,19 @@ export const INITIAL_CASES: ReceivableCase[] = [
     auditTrail: makeChain([
       {
         timestamp: "2026-12-23 08:00",
-        actor: "Qist Signal Engine",
+        actor: "Qistos Signal Engine",
         action: "Detected 12-day payment drift on MRB-2026-0842 (zero prior defaults in 38 months).",
         fiqhRef: "AAOIFI SS No. 8 §5/6",
       },
       {
         timestamp: "2026-12-24 09:15",
-        actor: "Qist Outreach Agent",
+        actor: "Qistos Outreach Agent",
         action: "Dispatched soft Arabic WhatsApp check-in with zero penalty threat.",
         fiqhRef: "AAOIFI SS No. 3 §2/1/2",
       },
       {
         timestamp: "2026-12-24 11:03",
-        actor: "Qist Agent Gate",
+        actor: "Qistos Agent Gate",
         action: "Queued approval-gated 3-month zero-riba restructure proposal (ACT-901).",
         fiqhRef: "AAOIFI SS No. 8 §5/6 — No increase in locked price",
       },
@@ -124,7 +124,7 @@ export const INITIAL_CASES: ReceivableCase[] = [
     messages: [
       {
         id: "m3",
-        sender: "qist_agent",
+        sender: "qistos_agent",
         channel: "SMS",
         timestamp: "2026-12-18 10:00",
         textEn: "Final friendly notice: QAR 28,800 on Ijarah lease IJR-2026-1190 is 41 days overdue. Please reply to arrange payment or report any hardship.",
@@ -142,13 +142,13 @@ export const INITIAL_CASES: ReceivableCase[] = [
     auditTrail: makeChain([
       {
         timestamp: "2026-12-18 10:00",
-        actor: "Qist Outreach Agent",
+        actor: "Qistos Outreach Agent",
         action: "Sent 3rd notice via SMS; zero response within 144 hours.",
         fiqhRef: "AAOIFI SS No. 3 §2/1/1",
       },
       {
         timestamp: "2026-12-24 14:20",
-        actor: "Qist Signal Engine",
+        actor: "Qistos Signal Engine",
         action: "Flagged suspected Mumatil (active revenue signal vs. 47-day delinquency). Blocked automated legal threat.",
         fiqhRef: "AAOIFI SS No. 3 — Human Verification Required",
       },
@@ -187,7 +187,7 @@ export const INITIAL_CASES: ReceivableCase[] = [
     messages: [
       {
         id: "m5",
-        sender: "qist_agent",
+        sender: "qistos_agent",
         channel: "WhatsApp",
         timestamp: "2026-12-23 13:00",
         textEn: "Reminder: Invoice TRD-2026-0412 (QAR 18,500) is 7 days past due. Tap below for instant bank transfer or request a flexible split.",
@@ -197,7 +197,7 @@ export const INITIAL_CASES: ReceivableCase[] = [
     auditTrail: makeChain([
       {
         timestamp: "2026-12-23 13:00",
-        actor: "Qist Signal Engine",
+        actor: "Qistos Signal Engine",
         action: "Detected 7-day drift on B2B trade invoice; recommended WhatsApp self-serve link.",
         fiqhRef: "AAOIFI SS No. 8 §5/1",
       },
@@ -291,7 +291,7 @@ export const INITIAL_CASES: ReceivableCase[] = [
     messages: [
       {
         id: "m8",
-        sender: "qist_agent",
+        sender: "qistos_agent",
         channel: "WhatsApp",
         timestamp: "2026-12-14 09:00",
         textEn: "Friendly reminder for MRB-2026-0994 (QAR 35,000). Self-serve link attached — zero penalty applies.",
@@ -310,7 +310,7 @@ export const INITIAL_CASES: ReceivableCase[] = [
     auditTrail: makeChain([
       {
         timestamp: "2026-12-14 14:40",
-        actor: "Qist Settlement Sync",
+        actor: "Qistos Settlement Sync",
         action: "Confirmed QAR 35,000 settlement with QAR 0 riba. Closed case cleanly.",
         fiqhRef: "AAOIFI SS No. 8",
       },

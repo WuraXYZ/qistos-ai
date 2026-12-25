@@ -26,7 +26,7 @@ export interface Installment {
 
 export interface OutreachMessage {
   id: string;
-  sender: "qist_agent" | "debtor" | "human_caseworker";
+  sender: "qistos_agent" | "debtor" | "human_caseworker";
   channel: Channel;
   timestamp: string;
   textEn: string;

@@ -212,7 +212,7 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#d9ae59]/30 bg-[#d9ae59]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#e6c47a]">
             <Cpu className="h-3 w-3" /> POST /api/v1/mcp (JSON-RPC 2.0)
           </div>
-          <h2 className="mt-2 text-base font-semibold text-white">Qist MCP Server Console</h2>
+          <h2 className="mt-2 text-base font-semibold text-white">Qistos MCP Server Console</h2>
           <p className="text-xs text-zinc-400">
             Exposes safe back-office tools to AI assistants while keeping customer contact and fund segregation strictly behind human approval.
           </p>

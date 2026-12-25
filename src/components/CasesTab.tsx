@@ -71,7 +71,7 @@ export function CasesTab({
     try {
       await onSimulateReply(active.id, text, langOverride ?? displayLang);
       if (!textOverride) setReplyText("");
-      setToast("Reply classified by Qist AI and new approval-gated action queued.");
+      setToast("Reply classified by Qistos AI and new approval-gated action queued.");
     } finally {
       setSending(false);
     }

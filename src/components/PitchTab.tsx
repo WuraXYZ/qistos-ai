@@ -10,7 +10,7 @@ export function PitchTab() {
           <Rocket className="h-3.5 w-3.5" /> QSTP Accelerate — FinTech Track Brief
         </div>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white">
-          Qist <span className="font-arabic text-emerald-400">قسط</span> — Shariah-Compliant Receivables &amp; Restructuring Layer
+          Qistos <span className="font-arabic text-emerald-400">قسط</span> — Shariah-Compliant Receivables &amp; Restructuring Layer
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-300">
           Think <span className="text-white font-medium">Audun</span> (YC&apos;s AI-native accounts-receivable recovery engine), purpose-built for Islamic banks, Murabaha SME lenders, and WANA B2B suppliers. Zero compounding riba. Zero custody licensing drag. Arabic-first WhatsApp negotiation with mandatory human sign-off.
@@ -22,7 +22,7 @@ export function PitchTab() {
           <Target className="h-5 w-5 text-emerald-400" />
           <h3 className="mt-3 text-sm font-semibold text-white">Why It Wins in Doha</h3>
           <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-            Conventional collections break under Islamic finance laws (no compounding late interest, mandatory respite for hardship, charity-routed penalties). Qist ships as a B2B SaaS + MCP layer under the lender&apos;s existing license—zero custody friction.
+            Conventional collections break under Islamic finance laws (no compounding late interest, mandatory respite for hardship, charity-routed penalties). Qistos ships as a B2B SaaS + MCP layer under the lender&apos;s existing license—zero custody friction.
           </p>
         </div>
 

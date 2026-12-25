@@ -1,7 +1,5 @@
-import { getWorkspaceState } from "@/lib/store";
-import { QistApp } from "@/components/QistApp";
+import { LandingPage } from "@/components/LandingPage";
 
 export default function HomePage() {
-  const initialState = getWorkspaceState();
-  return <QistApp initialState={initialState} />;
+  return <LandingPage />;
 }

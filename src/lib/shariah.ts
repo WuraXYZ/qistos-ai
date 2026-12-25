@@ -35,9 +35,9 @@ export function buildZeroRibaSchedule(
 }
 
 /**
- * Compares conventional compounding late-fee collection against Qist Shariah-compliant recovery.
+ * Compares conventional compounding late-fee collection against Qistos Shariah-compliant recovery.
  * Conventional model applies compounding monthly penalty (e.g. 2.5%/mo + admin fee).
- * Qist model strictly caps Ta'widh at actual direct cost; Gharamah is 0% revenue (routed to charity).
+ * Qistos model strictly caps Ta'widh at actual direct cost; Gharamah is 0% revenue (routed to charity).
  */
 export function compareRecoveryModels(amountQAR: number, monthsDelayed: number, annualCompoundingPct = 24) {
   const monthlyRate = annualCompoundingPct / 100 / 12;
@@ -51,9 +51,9 @@ export function compareRecoveryModels(amountQAR: number, monthsDelayed: number, 
     principalLockedQAR: amountQAR,
     conventionalTotal,
     conventionalInterestPenalty,
-    qistDebtorOwesBankQAR: amountQAR + actualDirectCostQAR,
-    qistTawidhActualCostQAR: actualDirectCostQAR,
-    qistGharamahCharityQAR: deterrentGharamahQAR,
+    qistosDebtorOwesBankQAR: amountQAR + actualDirectCostQAR,
+    qistosTawidhActualCostQAR: actualDirectCostQAR,
+    qistosGharamahCharityQAR: deterrentGharamahQAR,
     ribaPreventedQAR: conventionalInterestPenalty,
   };
 }

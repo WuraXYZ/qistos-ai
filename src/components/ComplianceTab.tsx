@@ -23,7 +23,7 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
               Zero-Riba Restructuring vs. Conventional Compounding
             </h2>
             <p className="mt-1 text-xs text-zinc-400">
-              Show QSTP judges the exact structural difference: Qist locks the original Murabaha price, caps Ta&apos;widh at actual direct cost, and routes any deterrent Gharamah to charity.
+              Show QSTP judges the exact structural difference: Qistos locks the original Murabaha price, caps Ta&apos;widh at actual direct cost, and routes any deterrent Gharamah to charity.
             </p>
           </div>
         </div>
@@ -87,13 +87,13 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-300">
-                <ShieldCheck className="h-4 w-4" /> Qist Shariah-Compliant Model
+                <ShieldCheck className="h-4 w-4" /> Qistos Shariah-Compliant Model
               </div>
               <div className="mt-3 font-mono text-2xl font-semibold text-emerald-100">
-                {formatQAR(comparison.qistDebtorOwesBankQAR)}
+                {formatQAR(comparison.qistosDebtorOwesBankQAR)}
               </div>
               <p className="mt-1 text-xs text-emerald-200/80">
-                Locked principal + <span className="font-mono">{formatQAR(comparison.qistTawidhActualCostQAR)}</span> actual direct cost (Ta&apos;widh).
+                Locked principal + <span className="font-mono">{formatQAR(comparison.qistosTawidhActualCostQAR)}</span> actual direct cost (Ta&apos;widh).
               </p>
             </div>
             <div className="mt-4 space-y-1 text-[11px]">
@@ -103,7 +103,7 @@ export function ComplianceTab({ state }: { state: WorkspaceState }) {
               </div>
               <div className="flex justify-between text-[#e6c47a]">
                 <span>Gharamah → Charity (not bank profit):</span>
-                <span className="font-mono font-semibold">{formatQAR(comparison.qistGharamahCharityQAR)}</span>
+                <span className="font-mono font-semibold">{formatQAR(comparison.qistosGharamahCharityQAR)}</span>
               </div>
             </div>
           </div>

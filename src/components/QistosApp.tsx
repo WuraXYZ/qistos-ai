@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { WorkspaceState } from "@/lib/types";
 import { OverviewTab } from "./OverviewTab";
 import { ActionsTab } from "./ActionsTab";
@@ -20,7 +21,7 @@ import {
 
 type TabId = "overview" | "actions" | "cases" | "compliance" | "developers" | "pitch";
 
-export function QistApp({ initialState }: { initialState: WorkspaceState }) {
+export function QistosApp({ initialState }: { initialState: WorkspaceState }) {
   const [state, setState] = useState<WorkspaceState>(initialState);
   const [tab, setTab] = useState<TabId>("overview");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(
@@ -66,29 +67,40 @@ export function QistApp({ initialState }: { initialState: WorkspaceState }) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#090d0c] text-zinc-100">
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090d0c]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-zinc-950 font-bold text-lg shadow-lg shadow-emerald-500/20">
-              ق
-            </div>
+            <Link
+              href="/"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-zinc-950 font-bold text-lg shadow-lg shadow-emerald-500/20"
+              title="Back to Qistos home"
+            >
+              Q
+            </Link>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-base font-semibold tracking-tight text-white">Qist</span>
-                <span className="font-arabic text-sm text-emerald-400">قسط</span>
+                <Link href="/" className="text-base font-semibold tracking-tight text-white hover:text-emerald-300 transition">
+                  Qistos
+                </Link>
                 <span className="hidden rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300 sm:inline-flex">
-                  QSTP Accelerate MVP
+                  Interactive Sandbox
                 </span>
               </div>
               <p className="text-[11px] text-zinc-400">
-                Shariah-Compliant Receivables &amp; Restructuring Agent
+                Shariah-Compliant Receivables &amp; Restructuring Console
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="rounded-lg border border-white/10 bg-zinc-900/80 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-emerald-500/40 hover:text-white transition"
+            >
+              ← Back to Site
+            </Link>
             <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/80 px-3 py-1 text-[11px] text-zinc-300 md:flex">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
               <span>AAOIFI SS No. 3 &amp; 8 Guardrails</span>
@@ -163,7 +175,7 @@ export function QistApp({ initialState }: { initialState: WorkspaceState }) {
       {/* Footer */}
       <footer className="border-t border-white/5 py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-zinc-500 sm:px-6">
-          <span>Qist AI (قسط) — Demo environment with synthetic Qatari SME receivables data.</span>
+          <span>Qistos AI (قسط) — Demo environment with synthetic Qatari SME receivables data.</span>
           <span>0% Compounding Riba · Human-in-the-Loop Gated · API + MCP Ready</span>
         </div>
       </footer>

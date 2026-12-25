@@ -16,18 +16,18 @@ interface InternalStore {
   recoveredBonusQAR: number;
 }
 
-const globalForQist = globalThis as unknown as { __qistStore?: InternalStore };
+const globalForQistos = globalThis as unknown as { __qistosStore?: InternalStore };
 
 function getStore(): InternalStore {
-  if (!globalForQist.__qistStore) {
-    globalForQist.__qistStore = {
+  if (!globalForQistos.__qistosStore) {
+    globalForQistos.__qistosStore = {
       cases: structuredClone(INITIAL_CASES),
       actions: structuredClone(INITIAL_ACTIONS),
       charityLedger: structuredClone(INITIAL_CHARITY_LEDGER),
       recoveredBonusQAR: 35000 + 84500, // Resolved this cycle seed (QAR 119,500)
     };
   }
-  return globalForQist.__qistStore;
+  return globalForQistos.__qistosStore;
 }
 
 function computeKPIs(store: InternalStore): PortfolioKPIs {
@@ -83,7 +83,7 @@ export function createClaim(input: {
   const id = `CASE-QA-${idNum}`;
   const contractRef = `MRB-2026-${idNum}`;
   const now = new Date().toISOString();
-  const prevHash = "GENESIS_QIST_0000";
+  const prevHash = "GENESIS_QISTOS_0000";
   const hash = computeAuditHash(prevHash, "Claims API", `Ingested claim ${contractRef}`, now);
 
   const newCase: ReceivableCase = {
@@ -122,10 +122,10 @@ export function createClaim(input: {
     messages: [
       {
         id: `msg-${Date.now()}`,
-        sender: "qist_agent",
+        sender: "qistos_agent",
         channel: "WhatsApp",
         timestamp: now.slice(0, 16).replace("T", " "),
-        textEn: `Claim ${contractRef} ingested. Qist Agent queued an approval-gated outreach proposal before contacting ${input.entityName}.`,
+        textEn: `Claim ${contractRef} ingested. Qistos Agent queued an approval-gated outreach proposal before contacting ${input.entityName}.`,
         textAr: `تم إدراج المطالبة ${contractRef}. أضاف وكيل قسط اقتراح تواصل بانتظار الاعتماد البشري قبل مراسلة ${input.entityNameAr || input.entityName}.`,
       },
     ],
@@ -180,7 +180,7 @@ export function decideAction(actionId: string, decision: "approved" | "rejected"
 
   const targetCase = store.cases.find((c) => c.id === action.caseId);
   if (targetCase) {
-    const prevHash = targetCase.auditTrail[targetCase.auditTrail.length - 1]?.hash || "GENESIS_QIST_0000";
+    const prevHash = targetCase.auditTrail[targetCase.auditTrail.length - 1]?.hash || "GENESIS_QISTOS_0000";
     const ts = action.decidedAt;
     const label = `${decision === "approved" ? "APPROVED" : "REJECTED"} ${action.id}: ${action.title}`;
     targetCase.auditTrail.push({
@@ -197,7 +197,7 @@ export function decideAction(actionId: string, decision: "approved" | "rejected"
       targetCase.lastUpdated = new Date().toISOString();
       targetCase.messages.push({
         id: `msg-${Date.now()}`,
-        sender: "qist_agent",
+        sender: "qistos_agent",
         channel: "WhatsApp",
         timestamp: ts,
         textEn: action.messagePreviewEn,
@@ -282,16 +282,16 @@ export function simulateDebtorReply(caseId: string, text: string, lang: "en" | "
 
   store.actions.unshift(action);
 
-  const prevHash = targetCase.auditTrail[targetCase.auditTrail.length - 1]?.hash || "GENESIS_QIST_0000";
+  const prevHash = targetCase.auditTrail[targetCase.auditTrail.length - 1]?.hash || "GENESIS_QISTOS_0000";
   const actionText = `Classified debtor reply as "${result.intentTag}" and queued ${action.id} for human sign-off.`;
   targetCase.auditTrail.push({
     id: `aud-${Date.now()}`,
     timestamp: ts,
-    actor: "Qist AI Classifier",
+    actor: "Qistos AI Classifier",
     action: actionText,
     fiqhRef: result.fiqhReference,
     prevHash,
-    hash: computeAuditHash(prevHash, "Qist AI Classifier", actionText, ts),
+    hash: computeAuditHash(prevHash, "Qistos AI Classifier", actionText, ts),
   });
 
   return { classification: result, queuedAction: action, state: getWorkspaceState() };

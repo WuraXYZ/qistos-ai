@@ -1,23 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #090d0c;
-  --color-foreground: #f4f4f5;
+  --color-background: #fafbf9;
+  --color-foreground: #0c1a16;
   --font-sans: var(--font-inter), var(--font-arabic), system-ui, sans-serif;
   --font-arabic: var(--font-arabic), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
-}
-
-:root {
-  color-scheme: dark;
-}
-
-body {
-  background-color: #090d0c;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(217, 174, 89, 0.06), transparent);
-  min-height: 100vh;
 }
 
 .font-arabic {
@@ -33,9 +21,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(12, 26, 22, 0.16);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(12, 26, 22, 0.28);
 }

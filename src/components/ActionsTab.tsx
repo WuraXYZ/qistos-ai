@@ -42,7 +42,7 @@ export function ActionsTab({ state, onDecide, onSelectCase }: ActionsTabProps) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-white">Qist Agent Approval Queue</h2>
+          <h2 className="text-lg font-semibold text-white">Qistos Agent Approval Queue</h2>
           <p className="text-xs text-zinc-400">
             Audun-style signal-to-action gating: every restructuring offer, Inzar respite, or Mumatil escalation requires explicit human sign-off.
           </p>
