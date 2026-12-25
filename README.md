@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qist قسط — Shariah-Compliant Receivables & Restructuring Agent
 
-## Getting Started
+An MVP-ready B2B Islamic FinTech platform built for **QSTP Accelerate (FinTech Track)** — applying the AI-native receivables & approval-gated agent pattern to **Murabaha**, **Ijarah**, **Istisna'**, and **Halal B2B trade** portfolios across Qatar & WANA.
 
-First, run the development server:
+## Core Capabilities
+
+1. **Executive Portfolio Overview**
+   - Live QAR KPIs: overdue portfolio, recovered value, average DSO reduction, pending human approvals, *Inzar* hardship cases protected, and *Gharamah* segregated to charity.
+   - Visual signal-to-resolution pipeline.
+
+2. **Approval-Gated "Qist Agent" Queue**
+   - Every restructuring offer, *Inzar ila Maysarah* respite, *Mumatil* (willful delay) escalation, or charity disbursement requires explicit human **Approve / Reject** sign-off before contacting the customer.
+   - Every decision appends to a SHA-256 hash-chained audit trail with exact AAOIFI / *fiqh* references.
+
+3. **Bilingual Arabic/English (RTL) WhatsApp Negotiation & Reply Triage**
+   - Full EN / AR (`dir="rtl"`) conversation view per case.
+   - Interactive debtor reply simulator: classifies replies into **Genuine Hardship (*Inzar*)**, **Installment Reset Request**, **Commercial Dispute**, or **Suspected *Mumatil*** and queues a gated action automatically.
+
+4. **Shariah Guardrails & Charity Ledger**
+   - Interactive **Zero-Riba Restructuring vs. Conventional Compounding (24% APR)** calculator.
+   - Segregated *Ta'widh* (actual direct cost capped) vs. *Gharamah* (routed strictly to charity escrow/disbursement).
+
+5. **Developer Surface: Claims API & MCP Server**
+   - `GET/POST /api/v1/claims` — Live claim ingestion sandbox that pushes straight into the portfolio and approval queue.
+   - `POST /api/v1/mcp` — JSON-RPC 2.0 MCP server exposing `list_cases`, `create_claim`, `propose_restructure`, and `check_shariah_guardrails`.
+
+## Quickstart (Localhost)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `GET /api/v1/state` — Full workspace snapshot (cases, actions, charity ledger, KPIs)
+- `GET /api/v1/claims` — List all receivables cases
+- `POST /api/v1/claims` — Ingest a new claim and queue an approval-gated outreach action
+- `POST /api/v1/cases/[id]/simulate` — Simulate a debtor EN/AR reply and trigger AI triage
+- `POST /api/v1/actions/[id]/decide` — Approve or reject a gated agent action
+- `GET / POST /api/v1/mcp` — MCP Server discovery & JSON-RPC 2.0 tool execution
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Ready for 1-click deployment on **Vercel** with a custom domain (e.g., via the GitHub Student Developer Pack).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Note: Demo uses synthetic Qatari SME receivables data and an in-memory server store for instant zero-config local and preview deployment.
