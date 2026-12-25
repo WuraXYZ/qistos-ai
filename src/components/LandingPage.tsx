@@ -22,6 +22,7 @@ import {
   Home,
 } from "lucide-react";
 import { QistosPrototype } from "./QistosPrototype";
+import { CurrencyProvider } from "./CurrencyProvider";
 
 const COPY = {
   en: {
@@ -475,7 +476,9 @@ export function LandingPage() {
 
             {/* Right Interactive Tablet/Desktop Prototype (always LTR chrome inside frame) */}
             <div dir="ltr" className="lg:col-span-7">
-              <QistosPrototype onBookDemo={openDemo} />
+              <CurrencyProvider>
+                <QistosPrototype onBookDemo={openDemo} />
+              </CurrencyProvider>
 
               {/* Customer-facing Trust Row */}
               <div

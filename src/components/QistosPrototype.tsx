@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   Home,
@@ -12,10 +12,28 @@ import {
   TrendingUp,
   CheckCircle2,
   ShieldCheck,
+  Pause,
+  Play,
 } from "lucide-react";
+import { CurrencySelect, useCurrency } from "./CurrencyProvider";
 
 type ProtoTab = "overview" | "cases" | "ask";
 type AskView = "chart" | "followup" | "open";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange: () => void) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getMotionPreferenceSnapshot() {
+  return typeof window !== "undefined" && window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerMotionPreferenceSnapshot() {
+  return true;
+}
 
 const MONTHLY_POINTS = [
   { label: "Dec", value: 312 },
@@ -36,7 +54,7 @@ const FOLLOWUP_ROWS = [
   {
     initials: "AN",
     name: "Al-Noor Cold Chain",
-    amount: "QAR 42,500",
+    amountQAR: 42500,
     days: 14,
     priority: "Inzar",
     badgeCls: "bg-[#1a2b42] text-white",
@@ -45,7 +63,7 @@ const FOLLOWUP_ROWS = [
   {
     initials: "DM",
     name: "Doha Marina Supplies",
-    amount: "QAR 28,800",
+    amountQAR: 28800,
     days: 47,
     priority: "Urgent",
     badgeCls: "bg-[#162235] text-white",
@@ -54,7 +72,7 @@ const FOLLOWUP_ROWS = [
   {
     initials: "AK",
     name: "Al-Khor Packaging",
-    amount: "QAR 18,500",
+    amountQAR: 18500,
     days: 9,
     priority: "Watch",
     badgeCls: "bg-slate-200 text-slate-700",
@@ -63,7 +81,7 @@ const FOLLOWUP_ROWS = [
   {
     initials: "GA",
     name: "Gulf Agro Trading",
-    amount: "QAR 62,000",
+    amountQAR: 62000,
     days: 29,
     priority: "Watch",
     badgeCls: "bg-slate-200 text-slate-700",
@@ -85,11 +103,17 @@ function buildSvgLine(points: number[], width: number, height: number, pad = 12)
 export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
   const [tab, setTab] = useState<ProtoTab>("ask");
   const [askView, setAskView] = useState<AskView>("chart");
-  const [userInteracted, setUserInteracted] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    getMotionPreferenceSnapshot,
+    getServerMotionPreferenceSnapshot
+  );
+  const isPlaying = autoPlay && !reducedMotion;
+  const { currency, fmt, fmtCompact } = useCurrency();
 
-  // Subtle auto-playing walkthrough when the visitor hasn't clicked yet (just like Audun!)
   useEffect(() => {
-    if (userInteracted) return;
+    if (!isPlaying) return;
     const seq: AskView[] = ["chart", "followup", "open"];
     let i = 0;
     const timer = setInterval(() => {
@@ -98,15 +122,15 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
       setAskView(seq[i]);
     }, 4500);
     return () => clearInterval(timer);
-  }, [userInteracted]);
+  }, [isPlaying]);
 
   const selectTab = (t: ProtoTab) => {
-    setUserInteracted(true);
+    setAutoPlay(false);
     setTab(t);
   };
 
   const selectPrompt = (v: AskView) => {
-    setUserInteracted(true);
+    setAutoPlay(false);
     setTab("ask");
     setAskView(v);
   };
@@ -125,7 +149,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
     <div className="relative mx-auto w-full max-w-[680px]">
       {/* Tablet / Desktop Bezel Frame */}
       <div className="overflow-hidden rounded-[22px] border-[5px] border-[#2b3336]/90 bg-white shadow-[0_32px_70px_-24px_rgba(12,26,22,0.28)]">
-        <div className="flex min-h-[410px] sm:min-h-[430px]">
+        <div className="flex h-[430px] sm:h-[450px]">
           {/* Slim Dark Left Icon Rail */}
           <aside className="flex w-12 shrink-0 flex-col items-center justify-between bg-[#101820] py-3.5 text-slate-400">
             <div className="flex flex-col items-center gap-4">
@@ -169,7 +193,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
           </aside>
 
           {/* Main Light App Area */}
-          <div className="flex flex-1 flex-col bg-white min-w-0">
+          <div className="flex min-w-0 flex-1 flex-col bg-white">
             {/* Inner Top Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-3.5 py-2.5 text-[11px]">
               <div className="flex items-center gap-1">
@@ -215,6 +239,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                 >
                   <Plus className="h-3 w-3" /> New chat
                 </button>
+                <CurrencySelect className="px-2 py-1 text-[10px]" />
                 <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 px-2 py-1 text-[10px] font-medium text-slate-700">
                   <span>Al-Noor Finance</span>
                   <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#101820] text-[9px] font-semibold text-white">
@@ -225,9 +250,9 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
             </div>
 
             {/* Inner Dynamic Content */}
-            <div className="flex-1 p-4 sm:p-5 overflow-hidden">
+            <div className="min-h-0 flex-1 overflow-hidden p-4 sm:p-5">
               {tab === "ask" && (
-                <div className="flex h-full flex-col justify-between gap-3">
+                <div key={`${tab}-${askView}`} className="hero-demo-screen flex h-full flex-col justify-between gap-3">
                   {/* Question bubble */}
                   <div className="flex justify-end">
                     <div className="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-medium text-slate-800">
@@ -251,7 +276,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                           </p>
                           <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs">
                             <div className="flex items-center justify-between text-[11px]">
-                              <span className="font-semibold text-slate-800">Recovered per month (QAR)</span>
+                              <span className="font-semibold text-slate-800">Recovered per month ({currency})</span>
                               <span className="text-slate-400">Last 12 months</span>
                             </div>
                             <div className="relative mt-2">
@@ -270,7 +295,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                                 <circle cx={lastPt.x} cy={lastPt.y} r="4.5" fill="#10b981" stroke="#fff" strokeWidth="2" />
                               </svg>
                               <div className="absolute right-1 top-1 rounded-md bg-[#101820] px-2 py-0.5 text-[10px] font-medium text-white shadow">
-                                Nov · QAR 438,000
+                                Nov · {fmtCompact(438000)}
                               </div>
                               <div className="mt-0.5 flex justify-between px-2 text-[9px] text-slate-400">
                                 {MONTHLY_POINTS.map((p) => (
@@ -282,7 +307,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                           <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
                             <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
                             <span>
-                              <strong className="text-emerald-700">Up 40% in a year</strong>, from QAR 312,000 to QAR 438,000 a month.
+                              <strong className="text-emerald-700">Up 40% in a year</strong>, from {fmtCompact(312000)} to {fmtCompact(438000)} a month.
                             </span>
                           </div>
                         </div>
@@ -291,7 +316,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                       {askView === "followup" && (
                         <div className="space-y-2.5">
                           <p className="text-xs text-slate-700">
-                            These four are worth reviewing directly. Together they owe <strong className="text-slate-900">QAR 151,800</strong> under Murabaha &amp; Ijarah terms.
+                            These four are worth reviewing directly. Together they owe <strong className="text-slate-900">{fmt(151800)}</strong> under Murabaha &amp; Ijarah terms.
                           </p>
                           <div className="overflow-x-auto rounded-xl border border-slate-200/80 bg-white">
                             <table className="w-full text-left text-[11px]">
@@ -315,7 +340,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                                         <span className="truncate font-medium text-slate-800">{r.name}</span>
                                       </div>
                                     </td>
-                                    <td className="px-2 py-2 font-mono text-slate-700">{r.amount}</td>
+                                    <td className="px-2 py-2 font-mono text-slate-700">{fmt(r.amountQAR)}</td>
                                     <td className="px-2 py-2 text-center font-mono text-slate-500">{r.days}</td>
                                     <td className="hidden px-2 py-2 sm:table-cell">
                                       <svg viewBox="0 0 46 20" className="h-4 w-12">
@@ -339,13 +364,13 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                       {askView === "open" && (
                         <div className="space-y-2.5">
                           <p className="text-xs text-slate-700">
-                            There are <strong className="text-slate-900">5 active receivables</strong> totaling QAR 186,800—three are waiting on human approval before WhatsApp outreach.
+                            There are <strong className="text-slate-900">5 active receivables</strong> totaling {fmt(186800)}—three are waiting on human approval before WhatsApp outreach.
                           </p>
                           <div className="grid grid-cols-3 gap-2.5">
                             {[
                               { label: "Awaiting sign-off", value: "3", note: "Approval gated" },
                               { label: "Inzar protected", value: "2", note: "Zero penalty" },
-                              { label: "Gharamah → Charity", value: "QAR 576", note: "Segregated" },
+                              { label: "Gharamah → Charity", value: fmt(576), note: "Segregated" },
                             ].map((s) => (
                               <div key={s.label} className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
                                 <div className="text-[10px] text-slate-500">{s.label}</div>
@@ -394,11 +419,11 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
               )}
 
               {tab === "overview" && (
-                <div className="space-y-4">
+                <div key={tab} className="hero-demo-screen h-full space-y-4">
                   <div className="grid grid-cols-3 gap-3">
                     {[
-                      { label: "Active Overdue", val: "QAR 151.8k", sub: "0% riba" },
-                      { label: "Recovered (Nov)", val: "QAR 438k", sub: "+40% YoY" },
+                      { label: "Active Overdue", val: fmtCompact(151800), sub: "0% riba" },
+                      { label: "Recovered (Nov)", val: fmtCompact(438000), sub: "+40% YoY" },
                       { label: "Pending Sign-off", val: "3 actions", sub: "Human-gated" },
                     ].map((k) => (
                       <div key={k.label} className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3">
@@ -417,7 +442,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                       {[
                         "ERP ledger synced · 5 overdue Murabaha / Ijarah invoices",
                         "Bilingual Arabic/English WhatsApp reminders queued",
-                        "Gharamah segregated to Qatar Charity escrow (QAR 576)",
+                        `Gharamah segregated to Qatar Charity escrow (${fmt(576)})`,
                       ].map((line) => (
                         <div key={line} className="flex items-center gap-2">
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -436,7 +461,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
               )}
 
               {tab === "cases" && (
-                <div className="space-y-3">
+                <div key={tab} className="hero-demo-screen h-full space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-semibold text-slate-900">Active Receivables (5)</div>
                     <Link href="/demo" className="text-[11px] font-medium text-emerald-700 hover:underline">
@@ -456,7 +481,7 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono font-medium text-slate-700">{r.amount}</span>
+                          <span className="font-mono font-medium text-slate-700">{fmt(r.amountQAR)}</span>
                           <span className={`rounded-md px-2 py-0.5 text-[10px] font-medium ${r.badgeCls}`}>
                             {r.priority}
                           </span>
@@ -490,12 +515,23 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
       </div>
 
       {/* Auto-cycle subtle indicator */}
-      {!userInteracted && tab === "ask" && (
-        <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[10px] text-slate-500">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          Interactive preview · Click any tab or prompt to explore
-        </div>
-      )}
+      <div className="mt-2.5 flex items-center justify-center gap-2 text-[10px] text-slate-500">
+        <button
+          type="button"
+          disabled={reducedMotion}
+          onClick={() => setAutoPlay((playing) => !playing)}
+          aria-label={reducedMotion ? "Auto-play disabled by reduced motion preference" : isPlaying ? "Pause preview" : "Play preview"}
+          className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 font-medium text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+          {reducedMotion ? "Motion reduced" : isPlaying ? "Pause preview" : "Play preview"}
+        </button>
+        <span>
+          {reducedMotion
+            ? "Auto-play is off"
+            : "Interactive preview · Click any tab or prompt to explore"}
+        </span>
+      </div>
     </div>
   );
 }
