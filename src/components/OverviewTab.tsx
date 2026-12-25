@@ -9,6 +9,7 @@ interface OverviewTabProps {
   state: WorkspaceState;
   onSelectCase: (caseId: string) => void;
   onNavigateTab: (tab: "actions" | "cases" | "compliance" | "developers") => void;
+  isWorkspace?: boolean;
 }
 
 const MONTHLY_DATA = [
@@ -26,7 +27,7 @@ const MONTHLY_DATA = [
   { label: "Nov", value: 438 },
 ];
 
-export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabProps) {
+export function OverviewTab({ state, onSelectCase, onNavigateTab, isWorkspace = false }: OverviewTabProps) {
   const { kpis, cases, actions } = state;
   const { currency, fmt, fmtCompact } = useCurrency();
   const pendingActions = actions.filter((a) => a.status === "pending");
@@ -110,6 +111,29 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
 
       {/* Main Chart Card + Pending Decisions */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {isWorkspace ? (
+          <div className="lg:col-span-8 rounded-xl border border-slate-200/80 bg-white p-6">
+            <h2 className="text-sm font-semibold text-[#101820]">Portfolio activity</h2>
+            {cases.length === 0 ? (
+              <>
+                <p className="mt-2 text-sm text-slate-600">
+                  Your organization workspace is ready. It starts empty and is separate from the public demo.
+                </p>
+                <button
+                  onClick={() => onNavigateTab("developers")}
+                  className="mt-4 rounded-lg bg-[#101820] px-4 py-2 text-xs font-medium text-white transition hover:bg-slate-800"
+                >
+                  Add a synthetic test receivable
+                </button>
+              </>
+            ) : (
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {cases.length} organization-scoped case{cases.length === 1 ? "" : "s"} stored. Collection
+                history will appear here when payment events are connected.
+              </p>
+            )}
+          </div>
+        ) : (
         <div className="lg:col-span-8 rounded-xl border border-slate-200/80 bg-white p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -154,6 +178,7 @@ export function OverviewTab({ state, onSelectCase, onNavigateTab }: OverviewTabP
             </div>
           </div>
         </div>
+        )}
 
         <div className="lg:col-span-4 rounded-xl border border-slate-200/80 bg-white p-6 flex flex-col">
           <div className="flex items-center justify-between">

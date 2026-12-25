@@ -33,6 +33,7 @@ const COPY = {
       dev: "Developers",
       pricing: "Pricing",
       demo: "Book a demo",
+      workspace: "Workspace",
     },
     hero: {
       title: "Ethical recovery, built for Islamic finance",
@@ -175,6 +176,7 @@ const COPY = {
       dev: "المطورون",
       pricing: "التسعير",
       demo: "احجز عرضاً",
+      workspace: "مساحة العمل",
     },
     hero: {
       title: "تحصيل أخلاقي صُمّم خصيصاً للتمويل الإسلامي",
@@ -393,6 +395,12 @@ export function LandingPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href="/workspace"
+              className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-[#101820]"
+            >
+              {t.nav.workspace}
+            </Link>
             <button
               onClick={openDemo}
               className="inline-flex items-center rounded-lg bg-[#2dd4a7] px-4 py-2 text-xs font-semibold text-[#0c1a16] shadow-xs transition hover:bg-[#22c498]"

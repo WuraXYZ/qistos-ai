@@ -10,7 +10,7 @@ interface CasesTabProps {
   state: WorkspaceState;
   selectedCaseId: string;
   onSelectCase: (caseId: string) => void;
-  onSimulateReply: (caseId: string, text: string, lang: "en" | "ar") => Promise<void>;
+  onSimulateReply: (caseId: string, text: string, lang: "en" | "ar") => Promise<boolean>;
   onJumpToActions: () => void;
 }
 
@@ -62,7 +62,8 @@ export function CasesTab({
     setSending(true);
     setToast(null);
     try {
-      await onSimulateReply(active.id, text, langOverride ?? displayLang);
+      const saved = await onSimulateReply(active.id, text, langOverride ?? displayLang);
+      if (!saved) return;
       if (!textOverride) setReplyText("");
       setToast("Reply classified and queued in Approvals.");
     } finally {
@@ -91,6 +92,11 @@ export function CasesTab({
             />
           </div>
           <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+            {filtered.length === 0 && (
+              <p className="p-5 text-center text-xs leading-5 text-slate-500">
+                No cases yet. Add a synthetic test receivable from API &amp; MCP to get started.
+              </p>
+            )}
             {filtered.map((c) => {
               const isActive = active?.id === c.id;
               return (
@@ -306,7 +312,14 @@ export function CasesTab({
               </div>
             </div>
           </div>
-        ) : null}
+        ) : (
+          <div className="lg:col-span-8 rounded-xl border border-dashed border-slate-200 bg-white p-10 text-center">
+            <h2 className="text-sm font-semibold text-[#101820]">No cases in this organization</h2>
+            <p className="mt-2 text-xs leading-5 text-slate-500">
+              Create a synthetic test receivable in API &amp; MCP. This workspace does not contain demo cases.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ import type {
 import { INITIAL_ACTIONS, INITIAL_CASES, INITIAL_CHARITY_LEDGER } from "./seed";
 import { buildZeroRibaSchedule, classifyDebtorReply, computeAuditHash } from "./shariah";
 
-interface InternalStore {
+export interface InternalStore {
   cases: ReceivableCase[];
   actions: AgentAction[];
   charityLedger: CharityLedgerEntry[];
@@ -17,6 +17,15 @@ interface InternalStore {
 }
 
 const globalForQistos = globalThis as unknown as { __qistosStore?: InternalStore };
+
+export function createEmptyStore(): InternalStore {
+  return {
+    cases: [],
+    actions: [],
+    charityLedger: [],
+    recoveredBonusQAR: 0,
+  };
+}
 
 function getStore(): InternalStore {
   if (!globalForQistos.__qistosStore) {
@@ -58,8 +67,7 @@ function computeKPIs(store: InternalStore): PortfolioKPIs {
   };
 }
 
-export function getWorkspaceState(): WorkspaceState {
-  const store = getStore();
+export function getWorkspaceState(store = getStore()): WorkspaceState {
   return {
     cases: store.cases,
     actions: store.actions,
@@ -77,8 +85,7 @@ export function createClaim(input: {
   preferredLang?: "ar" | "en";
   city?: string;
   contactName?: string;
-}) {
-  const store = getStore();
+}, store = getStore()) {
   const idNum = 1070 + store.cases.length;
   const id = `CASE-QA-${idNum}`;
   const contractRef = `MRB-2026-${idNum}`;
@@ -169,8 +176,12 @@ export function createClaim(input: {
   return { case: newCase, queuedAction: action };
 }
 
-export function decideAction(actionId: string, decision: "approved" | "rejected", approver = "Hussein Alamutu (Ops Lead)") {
-  const store = getStore();
+export function decideAction(
+  actionId: string,
+  decision: "approved" | "rejected",
+  approver = "Hussein Alamutu (Ops Lead)",
+  store = getStore()
+) {
   const action = store.actions.find((a) => a.id === actionId);
   if (!action) return null;
 
@@ -233,8 +244,12 @@ export function decideAction(actionId: string, decision: "approved" | "rejected"
   return { action, case: targetCase, state: getWorkspaceState() };
 }
 
-export function simulateDebtorReply(caseId: string, text: string, lang: "en" | "ar") {
-  const store = getStore();
+export function simulateDebtorReply(
+  caseId: string,
+  text: string,
+  lang: "en" | "ar",
+  store = getStore()
+) {
   const targetCase = store.cases.find((c) => c.id === caseId);
   if (!targetCase) return null;
 

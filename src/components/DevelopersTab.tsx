@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import type { ContractType, WorkspaceState } from "@/lib/types";
-import { Play, Terminal, CheckCircle2 } from "lucide-react";
+import { Play, Terminal, CheckCircle2, CircleAlert } from "lucide-react";
 
 interface DevelopersTabProps {
   onStateUpdate: (state: WorkspaceState) => void;
+  apiBase?: string;
+  isWorkspace?: boolean;
 }
 
 const MCP_PRESETS = [
@@ -41,24 +43,29 @@ const MCP_PRESETS = [
   },
 ];
 
-export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
-  const [entityName, setEntityName] = useState("Pearl Solar Trading WLL");
-  const [entityNameAr, setEntityNameAr] = useState("اللؤلؤة لتجارة الطاقة الشمسية");
+export function DevelopersTab({
+  onStateUpdate,
+  apiBase = "/api/v1",
+  isWorkspace = false,
+}: DevelopersTabProps) {
+  const [entityName, setEntityName] = useState(isWorkspace ? "" : "Pearl Solar Trading WLL");
+  const [entityNameAr, setEntityNameAr] = useState(isWorkspace ? "" : "اللؤلؤة لتجارة الطاقة الشمسية");
   const [contractType, setContractType] = useState<ContractType>("Murabaha");
-  const [amount, setAmount] = useState(29500);
-  const [overdueDays, setOverdueDays] = useState(11);
-  const [lang, setLang] = useState<"ar" | "en">("ar");
+  const [amount, setAmount] = useState(isWorkspace ? 0 : 29500);
+  const [overdueDays, setOverdueDays] = useState(isWorkspace ? 0 : 11);
+  const [lang, setLang] = useState<"ar" | "en">(isWorkspace ? "en" : "ar");
   const [apiResponse, setApiResponse] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
 
   const [mcpOutput, setMcpOutput] = useState<string>("// Select an MCP tool above to call POST /api/v1/mcp");
   const [mcpBusy, setMcpBusy] = useState(false);
+  const apiRequestFailed = apiResponse.includes('"error"');
 
   const submitClaim = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const res = await fetch("/api/v1/claims", {
+      const res = await fetch(`${apiBase}/claims`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -71,6 +78,7 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
         }),
       });
       const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Unable to submit this claim.");
       if (json.state) onStateUpdate(json.state);
       setApiResponse(
         JSON.stringify(
@@ -79,6 +87,16 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
           2
         )
       );
+      if (isWorkspace) {
+        setEntityName("");
+        setEntityNameAr("");
+        setAmount(0);
+        setOverdueDays(0);
+      }
+    } catch (error) {
+      setApiResponse(JSON.stringify({
+        error: error instanceof Error ? error.message : "Unable to submit this claim.",
+      }, null, 2));
     } finally {
       setSubmitting(false);
     }
@@ -87,13 +105,19 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
   const runMcp = async (payload: object) => {
     setMcpBusy(true);
     try {
-      const res = await fetch("/api/v1/mcp", {
+      const res = await fetch(`${apiBase}/mcp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
       const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Unable to run this MCP request.");
+      if (json.state) onStateUpdate(json.state);
       setMcpOutput(JSON.stringify(json, null, 2));
+    } catch (error) {
+      setMcpOutput(JSON.stringify({
+        error: error instanceof Error ? error.message : "Unable to run this MCP request.",
+      }, null, 2));
     } finally {
       setMcpBusy(false);
     }
@@ -104,7 +128,9 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-[#101820]">API &amp; MCP</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Test the Claims API and Model Context Protocol server live against the sandbox ledger.
+          {isWorkspace
+            ? "Test tenant-scoped APIs against this organization's pilot storage."
+            : "Test the Claims API and Model Context Protocol server against the sandbox ledger."}
         </p>
       </div>
 
@@ -113,7 +139,11 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
           <div>
             <span className="font-mono text-[11px] font-semibold text-emerald-700">POST /api/v1/claims</span>
             <h2 className="mt-1 text-base font-semibold text-[#101820]">Submit a test receivable</h2>
-            <p className="text-xs text-slate-500">Adds a real claim to Cases and queues a human-gated action.</p>
+            <p className="text-xs text-slate-500">
+              {isWorkspace
+                ? "Adds a test claim to this organization's persistent pilot data and queues a human-gated action."
+                : "Adds a claim to Cases and queues a human-gated action."}
+            </p>
           </div>
 
           <form onSubmit={submitClaim} className="space-y-3 text-xs">
@@ -159,6 +189,7 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
                   min={100}
                   value={amount}
                   onChange={(e) => setAmount(Number(e.target.value))}
+                  required
                   className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-900 focus:border-emerald-600 focus:outline-none"
                 />
               </div>
@@ -169,6 +200,7 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
                   min={0}
                   value={overdueDays}
                   onChange={(e) => setOverdueDays(Number(e.target.value))}
+                  required
                   className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 font-mono text-slate-900 focus:border-emerald-600 focus:outline-none"
                 />
               </div>
@@ -205,8 +237,17 @@ export function DevelopersTab({ onStateUpdate }: DevelopersTabProps) {
 
           {apiResponse && (
             <div className="rounded-lg bg-[#101820] p-3.5 text-slate-100">
-              <div className="mb-1 flex items-center gap-1.5 text-[11px] text-[#2dd4a7]">
-                <CheckCircle2 className="h-3.5 w-3.5" /> Ingested to live workspace
+              <div
+                className={`mb-1 flex items-center gap-1.5 text-[11px] ${
+                  apiRequestFailed ? "text-red-300" : "text-[#2dd4a7]"
+                }`}
+              >
+                {apiRequestFailed ? (
+                  <CircleAlert className="h-3.5 w-3.5" />
+                ) : (
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                )}
+                {apiRequestFailed ? "Request failed" : "Request completed"}
               </div>
               <pre className="overflow-x-auto font-mono text-[11px] text-slate-200">{apiResponse}</pre>
             </div>

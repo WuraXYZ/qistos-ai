@@ -9,6 +9,7 @@ import { CasesTab } from "./CasesTab";
 import { ComplianceTab } from "./ComplianceTab";
 import { DevelopersTab } from "./DevelopersTab";
 import { CurrencyProvider, CurrencySelect } from "./CurrencyProvider";
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
 import {
   LayoutGrid,
   FolderOpen,
@@ -16,21 +17,37 @@ import {
   Scale,
   Terminal,
   ArrowLeft,
+  Info,
 } from "lucide-react";
 
 type TabId = "overview" | "cases" | "actions" | "compliance" | "developers";
 
-export function QistosApp({ initialState }: { initialState: WorkspaceState }) {
+export function QistosApp({
+  initialState,
+  mode = "demo",
+}: {
+  initialState: WorkspaceState;
+  mode?: "demo" | "workspace";
+}) {
   return (
     <CurrencyProvider>
-      <QistosDashboard initialState={initialState} />
+      <QistosDashboard initialState={initialState} mode={mode} />
     </CurrencyProvider>
   );
 }
 
-function QistosDashboard({ initialState }: { initialState: WorkspaceState }) {
+function QistosDashboard({
+  initialState,
+  mode,
+}: {
+  initialState: WorkspaceState;
+  mode: "demo" | "workspace";
+}) {
   const [state, setState] = useState<WorkspaceState>(initialState);
   const [tab, setTab] = useState<TabId>("overview");
+  const demoWorkspaceName = "Al-Noor Finance";
+  const apiBase = mode === "workspace" ? "/api/workspace" : "/api/v1";
+  const [requestError, setRequestError] = useState<string | null>(null);
   const [selectedCaseId, setSelectedCaseId] = useState<string>(
     initialState.cases[0]?.id ?? "CASE-QA-1042"
   );
@@ -41,26 +58,36 @@ function QistosDashboard({ initialState }: { initialState: WorkspaceState }) {
   };
 
   const handleDecide = async (actionId: string, decision: "approved" | "rejected") => {
-    const res = await fetch(`/api/v1/actions/${actionId}/decide`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ decision }),
-    });
-    const json = await res.json();
-    if (json?.state) {
-      setState(json.state);
+    try {
+      const res = await fetch(`${apiBase}/actions/${actionId}/decide`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Unable to save this decision.");
+      if (json?.state) setState(json.state);
+      setRequestError(null);
+    } catch (error) {
+      setRequestError(error instanceof Error ? error.message : "Unable to save this decision.");
     }
   };
 
   const handleSimulateReply = async (caseId: string, text: string, lang: "en" | "ar") => {
-    const res = await fetch(`/api/v1/cases/${caseId}/simulate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, lang }),
-    });
-    const json = await res.json();
-    if (json?.state) {
-      setState(json.state);
+    try {
+      const res = await fetch(`${apiBase}/cases/${caseId}/simulate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, lang }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Unable to save this simulated reply.");
+      if (json?.state) setState(json.state);
+      setRequestError(null);
+      return true;
+    } catch (error) {
+      setRequestError(error instanceof Error ? error.message : "Unable to save this simulated reply.");
+      return false;
     }
   };
 
@@ -108,12 +135,21 @@ function QistosDashboard({ initialState }: { initialState: WorkspaceState }) {
           </nav>
         </div>
 
-        <div
-          title="Al-Noor Finance WLL — Signed in"
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-xs font-semibold text-white"
-        >
-          H
-        </div>
+        {mode === "workspace" ? (
+          <div
+            title="Qistos Workspace"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-semibold text-emerald-300"
+          >
+            W
+          </div>
+        ) : (
+          <div
+            title="Al-Noor Finance WLL — Signed in"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-xs font-semibold text-white"
+          >
+            H
+          </div>
+        )}
       </aside>
 
       {/* Main White Workspace */}
@@ -166,22 +202,59 @@ function QistosDashboard({ initialState }: { initialState: WorkspaceState }) {
             >
               <ArrowLeft className="h-3 w-3" /> Back to site
             </Link>
-            <div className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1 text-xs font-medium text-slate-700 sm:flex">
-              <span>Al-Noor Finance</span>
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#101820] text-[10px] font-semibold text-white">
-                H
-              </span>
+            <div
+              className={`items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1 text-xs font-medium text-slate-700 ${
+                mode === "workspace" ? "flex" : "hidden sm:flex"
+              }`}
+            >
+              {mode === "workspace" ? (
+                <>
+                  <OrganizationSwitcher
+                    hidePersonal
+                    afterCreateOrganizationUrl="/workspace"
+                    afterSelectOrganizationUrl="/workspace"
+                  />
+                  <UserButton />
+                </>
+              ) : (
+                <>
+                  <span>{demoWorkspaceName}</span>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#101820] text-[10px] font-semibold text-white">
+                    H
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </header>
 
         {/* Tab Body */}
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8">
+          {mode === "workspace" && (
+            <aside
+              aria-label="Pilot storage notice"
+              className="mb-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-950"
+            >
+              <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              <p className="text-xs leading-5 sm:text-sm">
+                <strong>Pilot storage.</strong> Workspace records are persistent and organization-isolated.
+                Atlas Free has no dependable production backup; use synthetic test records only. Do not
+                enter real debtor, customer, personal, or financial data until production storage,
+                backups, and security controls are in place.
+              </p>
+            </aside>
+          )}
+          {requestError && (
+            <p role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+              {requestError}
+            </p>
+          )}
           {tab === "overview" && (
             <OverviewTab
               state={state}
               onSelectCase={handleSelectCase}
               onNavigateTab={(t) => setTab(t)}
+              isWorkspace={mode === "workspace"}
             />
           )}
           {tab === "cases" && (
@@ -201,7 +274,13 @@ function QistosDashboard({ initialState }: { initialState: WorkspaceState }) {
             />
           )}
           {tab === "compliance" && <ComplianceTab state={state} />}
-          {tab === "developers" && <DevelopersTab onStateUpdate={setState} />}
+          {tab === "developers" && (
+            <DevelopersTab
+              onStateUpdate={setState}
+              apiBase={apiBase}
+              isWorkspace={mode === "workspace"}
+            />
+          )}
         </main>
       </div>
     </div>

@@ -33,8 +33,27 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Workspace access
+
+- The public `/demo` remains a synthetic demo. `/workspace` is a separate, Clerk-protected area, and organization data is scoped to the active Clerk organization.
+- Clerk Organizations are enabled on the Qistos Workspace development instance with organization membership required. The **Alamz Tech LTD** organization is created and the signed-in account is its administrator. Invite additional members from the Clerk Dashboard.
+- The Qistos Workspace Clerk development instance supports invite-only access, Google, and email/password. There is no public registration. The sign-in and invitation pages use Clerk's prebuilt authentication components.
+- Workspace records are stored separately in MongoDB Atlas and are never seeded from the public demo. Each organization has its own snapshot document; workspace API routes require an authenticated user and active organization.
+- The pilot stores each organization's current state in one MongoDB document. It is a bounded pilot implementation, not a high-volume production data model; normalize records and define migration/retention strategy before scaling.
+- The workspace's Atlas Free connection is intended for a synthetic-data pilot only. Atlas Free does not provide dependable production backups. Do not enter real debtor, customer, personal, or financial data until the production database tier, backups, network restrictions, access controls, and operational requirements are in place.
+- An Atlas project/cluster has not been provisioned yet. To connect one, create an Atlas Free cluster, create a database user with access only to the Qistos database, allow the app's network source, and set `MONGODB_URI` and (optionally) `MONGODB_DB` in `.env.local`. Never commit connection strings. For local development, allow only your current IP; for Vercel, use a fixed egress/network option rather than opening Atlas to all IP addresses.
+- Copy `.env.example` to `.env.local` and fill in Clerk and MongoDB values. `.env.local` is ignored by Git. Without `MONGODB_URI`, `/workspace` displays a configuration notice instead of falling back to demo data.
+- The [GitHub Student Developer Pack](https://education.github.com/pack) currently lists a free Clerk Pro plan for students.
+- For Vercel, add `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from the production Clerk instance to the project environment variables. Production Google sign-in also requires production OAuth credentials in Clerk. A production Clerk instance has not been configured yet.
+- Add the MongoDB connection settings to Vercel's server-side environment variables before deploying the Workspace. Do not use the Atlas development cluster or Atlas Free for real financial data.
+
 ## API Endpoints
 
+- `GET /api/workspace/state` — Authenticated, active-organization workspace snapshot
+- `GET/POST /api/workspace/claims` — List or create cases in the active organization's pilot data
+- `POST /api/workspace/cases/[id]/simulate` — Simulate a debtor reply within the active organization
+- `POST /api/workspace/actions/[id]/decide` — Approve or reject an action within the active organization
+- `GET/POST /api/workspace/mcp` — Organization-scoped MCP tools
 - `GET /api/v1/state` — Full workspace snapshot (cases, actions, charity ledger, KPIs)
 - `GET /api/v1/claims` — List all receivables cases
 - `POST /api/v1/claims` — Ingest a new claim and queue an approval-gated outreach action
@@ -46,4 +65,4 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Ready for 1-click deployment on **Vercel** with a custom domain (e.g., via the GitHub Student Developer Pack).
 
-> Note: Demo uses synthetic Qatari SME receivables data and an in-memory server store for instant zero-config local and preview deployment.
+> Note: Public demo APIs continue to use synthetic Qatari SME data in an in-memory store. Workspace APIs use MongoDB and organization-scoped persistent state; configure a database before testing workspace operations.
