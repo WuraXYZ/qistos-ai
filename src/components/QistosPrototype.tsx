@@ -129,8 +129,8 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
           {/* Slim Dark Left Icon Rail */}
           <aside className="flex w-12 shrink-0 flex-col items-center justify-between bg-[#101820] py-3.5 text-slate-400">
             <div className="flex flex-col items-center gap-4">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-400">
-                Q
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 font-arabic text-sm font-bold text-emerald-400">
+                ق
               </div>
               <button
                 onClick={() => selectTab("overview")}
@@ -239,8 +239,8 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
 
                   {/* AI Answer block */}
                   <div className="flex items-start gap-2.5 flex-1">
-                    <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#101820] text-[10px] font-bold text-emerald-400">
-                      Q
+                    <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#101820] font-arabic text-xs font-bold text-emerald-400">
+                      ق
                     </div>
 
                     <div className="flex-1 min-w-0">
@@ -471,8 +471,8 @@ export function QistosPrototype({ onBookDemo }: { onBookDemo: () => void }) {
             {/* Bottom Callout Strip inside the frame */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-2.5 text-[11px]">
               <div className="flex items-center gap-2 text-slate-600">
-                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#101820] text-[10px] font-bold text-emerald-400">
-                  Q
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#101820] font-arabic text-[11px] font-bold text-emerald-400">
+                  ق
                 </span>
                 <span>
                   <strong className="text-slate-900">Like what you see?</strong> Book a demo, and we&apos;ll show you the rest of Qistos.

@@ -19,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Qistos قسط — A calmer, Shariah-compliant way to settle receivables",
+  title: "Qistos قسطوس — Ethical recovery, built for Islamic finance",
   description:
-    "AI-powered early-warning, bilingual Arabic/English WhatsApp restructuring, and human-in-the-loop Shariah recovery platform built for QSTP Accelerate.",
+    "AI-powered early-warning, bilingual Arabic/English WhatsApp restructuring, and human-in-the-loop Shariah-compliant receivables recovery.",
 };
 
 export default function RootLayout({

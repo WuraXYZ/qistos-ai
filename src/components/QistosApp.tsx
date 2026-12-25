@@ -71,9 +71,9 @@ export function QistosApp({ initialState }: { initialState: WorkspaceState }) {
           <Link
             href="/"
             title="Qistos Home"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-sm font-bold text-emerald-400 transition hover:bg-emerald-500/30"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 font-arabic text-base font-bold text-emerald-400 transition hover:bg-emerald-500/30"
           >
-            Q
+            ق
           </Link>
 
           <nav className="flex flex-col items-center gap-2">
@@ -114,9 +114,9 @@ export function QistosApp({ initialState }: { initialState: WorkspaceState }) {
           <div className="flex items-center gap-1 overflow-x-auto">
             <Link
               href="/"
-              className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#101820] text-xs font-bold text-emerald-400 md:hidden"
+              className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#101820] font-arabic text-sm font-bold text-emerald-400 md:hidden"
             >
-              Q
+              ق
             </Link>
             {navItems.map((item) => {
               const Icon = item.icon;
